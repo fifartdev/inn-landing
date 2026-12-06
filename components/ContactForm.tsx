@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, Calendar, Users, Shield } from "lucide-react";
 
-type HeaderOverrides = {
+export type HeaderOverrides = {
   title?: string;
   subtitle?: string;
   start?: string;

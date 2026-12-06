@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
+import ContactForm, { type HeaderOverrides } from "@/components/ContactForm";
 
 interface Props {
   open: boolean;
   onClose: () => void;
+  headerOverrides?: HeaderOverrides;
 }
 
-export default function ContactFormModal({ open, onClose }: Props) {
+export default function ContactFormModal({ open, onClose, headerOverrides }: Props) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
@@ -47,7 +48,7 @@ export default function ContactFormModal({ open, onClose }: Props) {
           <X className="w-4 h-4 text-slate-600" />
         </button>
         <div className="p-6">
-          <ContactForm variant="section" />
+          <ContactForm variant="section" headerOverrides={headerOverrides} />
         </div>
       </div>
     </div>,

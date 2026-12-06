@@ -110,7 +110,7 @@ export default function FnbProgramPage() {
               <div className="grid sm:grid-cols-3 gap-4 mb-14">
                 {[
                   { icon: <Clock className="w-5 h-5 text-inn-teal" />, label: f.durationLabel, val: f.durationVal },
-                  { icon: <Calendar className="w-5 h-5 text-inn-orange" />, label: f.startLabel, val: f.startVal },
+                  { icon: <Calendar className="w-5 h-5 text-inn-orange" />, label: f.startLabel, val: `${f.startVal} ${f.startSchedule}` },
                   { icon: <Monitor className="w-5 h-5 text-inn-teal" />, label: f.mode, val: f.modeVal },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-4 bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
@@ -386,7 +386,11 @@ export default function FnbProgramPage() {
       </section>
 
       <Footer />
-      <ContactFormModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <ContactFormModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        headerOverrides={{ title: f.formTitle, subtitle: f.formSubtitle, start: f.formStart, seats: f.formSeats }}
+      />
     </main>
   );
 }
