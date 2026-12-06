@@ -46,7 +46,14 @@ export default function ContactForm({
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, honeypot, lang, trackingParams }),
+        body: JSON.stringify({
+          ...formData,
+          honeypot,
+          lang,
+          trackingParams,
+          // Which programme the lead is for — decided by the page the form was sent from
+          program: window.location.pathname.startsWith("/fnb-program") ? "fnb" : "diploma",
+        }),
       });
 
       if (!res.ok) throw new Error();
