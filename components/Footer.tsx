@@ -93,7 +93,7 @@ export default function Footer() {
           {/* Accreditations */}
           <div>
             <h4 className="font-bold text-sm text-white/60 mb-5">
-              Πιστοποιήσεις
+              Βεβαιώσεις
             </h4>
             <div className="flex flex-col gap-4">
               {[

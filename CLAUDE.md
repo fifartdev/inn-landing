@@ -110,10 +110,11 @@ Handled by [app/api/apply/route.ts](app/api/apply/route.ts) via Resend.
 - **To**: `info@innacademy.gr` (internal notification) + the applicant's email (confirmation)
 - **API key**: `RESEND_API_KEY` env var (never `NEXT_PUBLIC_*`)
 - **Language-aware confirmation**: ContactForm sends the active `lang` (`gr`/`en`/`fr`) in the POST body. The API route picks the matching template from `confirmationCopy` (defaults to Greek if missing).
+- **Program tagging**: ContactForm sends `program` (`"fnb"` if `window.location.pathname` starts with `/fnb-program`, otherwise `"diploma"`). The API maps it via `programNames` to "F&B Management Program" / "Diploma in Hotel Management" and uses it in the internal email subject (`Νέα Αίτηση — <Program> — <name>`), a "Πρόγραμμα" row in the internal email, the applicant confirmation email (header + body), and the Airtable `Program` column. `/apply` and all other pages count as Diploma.
 - **URL tracking params**: ContactForm reads all query-string params from the URL on mount (e.g. `?utm_source=google&gclid=...`) and sends them as `trackingParams` in the POST body. The API includes them as extra rows in the internal notification email.
 - **Spam protection**: ContactForm includes a honeypot field (`name="website"`, off-screen). If it is filled the API silently returns `{ ok: true }` without sending any email.
 - **Post-submission redirect**: On successful submission ContactForm fires `fbq('track', 'Lead')` then redirects to `/thank-you` via `window.location.href` (hard redirect, not SPA navigation). A hard redirect is required because Meta Pixel caches the document URL at init time — SPA navigation via `router.push` would report the wrong URL to the pixel.
-- **Airtable lead logging**: After emails are sent the API fires a non-blocking `fetch` to `https://api.airtable.com/v0/{AIRTABLE_BASE_ID}/Leads`. Table name must be exactly `Leads`. Columns: Name, Phone, Email, Language, UTM Source, UTM Medium, UTM Campaign, GCLID, Timestamp. A failure never blocks the form response. Requires `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID` env vars — leave unset to disable.
+- **Airtable lead logging**: After emails are sent the API fires a non-blocking `fetch` to `https://api.airtable.com/v0/{AIRTABLE_BASE_ID}/Leads`. Table name must be exactly `Leads`. Columns: Program, Name, Phone, Email, Language, UTM Source, UTM Medium, UTM Campaign, GCLID, Timestamp. A failure never blocks the form response. If the `Program` column is missing (Airtable `UNKNOWN_FIELD_NAME`), the lead is retried and logged without it. Requires `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID` env vars — leave unset to disable.
 
 ### Pricing
 
@@ -181,11 +182,12 @@ The Navbar is transparent on `/` and `/fnb-program` (`isTransparentHeroPage`), s
 - **PricingSection bank deposit**: Shows title and icon only — bank name, IBAN and beneficiary fields are intentionally not displayed.
 - **CertificationsBar order**: Paris Education School of Hospitality → IST College → Graduation Ceremony. `paris` key is the short certificate text; `parisSub` is "Paris Education School of Hospitality"; `acta` is short text; `actaSub` is "IST College".
 - **Navbar desktop vs mobile links**: Desktop nav omits `/guests`, `/countries`, `/france` — they appear only in the mobile drawer.
-- **ProgramHighlights**: Certification highlight card — title: `"Πιστοποίηση"`, desc: institution names only (`"από τον γαλλικό εκπαιδευτικό όμιλο Paris Education School of Hospitality & το IST College"`). Component renders `{h.desc && ...}` to skip blank desc.
+- **ProgramHighlights**: Certification highlight card — title: `"Βεβαίωση"`, desc: institution names only (`"από τον γαλλικό εκπαιδευτικό όμιλο Paris Education School of Hospitality & το IST College"`). Component renders `{h.desc && ...}` to skip blank desc.
 - **PricingSection**: accepts `onOpenModal?: () => void` prop. CTA buttons call `onOpenModal` on desktop (lg+) via `onClick`; on mobile they fall through to `href="/apply"`. Homepage passes `() => setModalOpen(true)`.
 - **courseData id:9**: category is `"F&B"` (was MANAGEMENT) — "Διαχείριση Προμηθειών και Αγορών Ξενοδοχειακών Επιχειρήσεων".
 - **F&B Curriculum section**: uses `currAll` translation key for "All Courses" tab label. Course data is built inline from `f.managementCourses`, `f.hrCourses`, `f.fbCourses` arrays — not from `courseData`.
-- **F&B Highlights**: 4 cards — Online, Masterclasses (desc: "Brown Athens — Bar & Restaurant Management\nDelifrance"), Career Day (uses `t.program.highlights[3]`), Πιστοποίηση (uses `t.program.highlights[4]`).
+- **F&B Highlights**: 4 cards — Online, Masterclasses (desc: "Brown Athens — Bar & Restaurant Management\nDelifrance"), Career Day (uses `t.program.highlights[3]`), Βεβαίωση (uses `t.program.highlights[4]`).
 - **F&B masterclassList item 2**: "Μαγειρική Τεχνική & Παρουσίαση Ελληνικού Πρωινού" (all 3 languages).
+- **Terminology — "Βεβαίωση"**: In Greek, the program's certificates are always called "Βεβαίωση" / "Βεβαιώσεις" (never "Πιστοποίηση" / "Πιστοποιητικό"), across both programs, metadata and the Footer. Exceptions left as-is: the course title "Διοίκηση Ποιότητας & Πρότυπα Πιστοποίησης" and the generic wording in the privacy policy.
 - **.gitignore**: `.next/` is excluded — never commit the build cache.
 - **Thank-you page**: `t.thankYou` holds translations in all three languages. No extra pixel calls needed — the hard redirect causes a full page reload so Analytics.tsx fires `PageView` with the correct `/thank-you` URL automatically.

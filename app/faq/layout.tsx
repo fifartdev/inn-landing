@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Συχνές Ερωτήσεις | Inn Academy — Diploma in Hotel Management",
   description:
-    "Απαντήσεις για το Diploma in Hotel Management: διάρκεια, κόστος, πιστοποιήσεις ACTA & Paris Education, masterclasses και επαγγελματικές προοπτικές.",
+    "Απαντήσεις για το Diploma in Hotel Management: διάρκεια, κόστος, βεβαιώσεις ACTA & Paris Education, masterclasses και επαγγελματικές προοπτικές.",
   alternates: {
     canonical: "https://www.innacademy.gr/faq",
     languages: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Συχνές Ερωτήσεις | Inn Academy — Diploma in Hotel Management",
     description:
-      "Απαντήσεις για το Diploma in Hotel Management: διάρκεια, κόστος, πιστοποιήσεις ACTA & Paris Education, masterclasses και επαγγελματικές προοπτικές.",
+      "Απαντήσεις για το Diploma in Hotel Management: διάρκεια, κόστος, βεβαιώσεις ACTA & Paris Education, masterclasses και επαγγελματικές προοπτικές.",
     url: "https://www.innacademy.gr/faq",
     type: "website",
     images: [{ url: "/innacademyfeatured.jpg", width: 1200, height: 627, alt: "Inn Academy — Diploma in Hotel Management" }],
