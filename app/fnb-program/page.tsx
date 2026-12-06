@@ -253,14 +253,6 @@ export default function FnbProgramPage() {
                 ))}
               </div>
 
-              {/* Notes — same style as MasterclassVenues bottom notes */}
-              <div className="mt-2 flex flex-col items-center gap-2">
-                <p className="text-slate-300 text-sm flex items-start gap-2">
-                  <span className="text-inn-teal font-bold">★</span>
-                  <span>{f.masterclassSchedule}</span>
-                </p>
-              </div>
-
               {/* Certification */}
               <div className="mt-14 pt-10 border-t border-white/10 text-center">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-inn-orange/20 rounded-full text-inn-orange text-sm font-semibold mb-4">{f.certTag}</div>
