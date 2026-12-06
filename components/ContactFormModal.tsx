@@ -48,7 +48,7 @@ export default function ContactFormModal({ open, onClose, headerOverrides }: Pro
           <X className="w-4 h-4 text-slate-600" />
         </button>
         <div className="p-6">
-          <ContactForm variant="section" headerOverrides={headerOverrides} />
+          <ContactForm variant="section" headerOverrides={headerOverrides} hideStart />
         </div>
       </div>
     </div>,

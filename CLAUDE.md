@@ -60,7 +60,7 @@ Each section of the page is its own component in [components/](components/). The
 - `sticky` — floats in the right sidebar on desktop (inside Hero's CSS grid)
 - `section` — full-width block rendered inline on mobile and on `/apply`
 
-**ContactFormModal** (`components/ContactFormModal.tsx`) — modal overlay wrapping `<ContactForm variant="section" />`. Opens on desktop (lg+) only; mobile falls through to `/apply` or `#apply-mobile`. Used on the homepage and `/fnb-program`. `app/page.tsx` holds `modalOpen` state and passes `onOpenModal` to `PricingSection`. F&B page manages its own `modalOpen` state inline. Accepts optional `headerOverrides` (passed through to ContactForm) — `/fnb-program` MUST pass its F&B overrides, otherwise the modal shows the homepage Diploma title/start date. Closes on backdrop click or the X button. Locks body scroll while open.
+**ContactFormModal** (`components/ContactFormModal.tsx`) — modal overlay wrapping `<ContactForm variant="section" />`. Opens on desktop (lg+) only; mobile falls through to `/apply` or `#apply-mobile`. Used on the homepage and `/fnb-program`. `app/page.tsx` holds `modalOpen` state and passes `onOpenModal` to `PricingSection`. F&B page manages its own `modalOpen` state inline. Always renders ContactForm with `hideStart` — the start-date line is never shown in any pop-up (only in the inline sidebar/section forms). Also mounted by Navbar (top-bar apply button, via `open-apply-modal` event) without overrides. Accepts optional `headerOverrides` (passed through to ContactForm) — `/fnb-program` MUST pass its F&B overrides, otherwise the modal shows the homepage Diploma title/start date. Closes on backdrop click or the X button. Locks body scroll while open.
 
 ### Data
 

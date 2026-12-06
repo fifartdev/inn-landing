@@ -14,9 +14,11 @@ export type HeaderOverrides = {
 export default function ContactForm({
   variant = "sticky",
   headerOverrides,
+  hideStart = false,
 }: {
   variant?: "sticky" | "section";
   headerOverrides?: HeaderOverrides;
+  hideStart?: boolean;
 }) {
   const { t, lang } = useLang();
   const f = t.form;
@@ -74,10 +76,12 @@ export default function ContactForm({
 
         {/* Quick stats */}
         <div className="flex gap-4 mt-4">
-          <div className="flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-inn-orange" />
-            <span className="text-xs text-white/80 font-medium">{headerOverrides?.start ?? f.start}</span>
-          </div>
+          {!hideStart && (
+            <div className="flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-inn-orange" />
+              <span className="text-xs text-white/80 font-medium">{headerOverrides?.start ?? f.start}</span>
+            </div>
+          )}
           <div className="flex items-center gap-1.5">
             <Users className="w-3.5 h-3.5 text-inn-orange" />
             <span className="text-xs text-white/80 font-medium">{headerOverrides?.seats ?? f.seats}</span>
