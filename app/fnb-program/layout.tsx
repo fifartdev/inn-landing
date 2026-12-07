@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Inn Academy | F&B Management Program",
   description:
-    "Εξειδικευμένο πρόγραμμα στον τομέα του Food & Beverage Management. Online εκπαίδευση, 2 Masterclasses στην Αθήνα, γαλλική βεβαίωση από το Paris Education.",
+    "Εξειδικευμένο πρόγραμμα στον τομέα του Food & Beverage Management. Online εκπαίδευση, 4 Masterclasses στην Αθήνα, βεβαίωση από την InnAcademy & το IST College.",
   robots: { index: false, follow: false },
 };
 

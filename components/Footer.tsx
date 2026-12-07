@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useLang } from "@/contexts/LanguageContext";
 import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 
@@ -27,6 +28,14 @@ export default function Footer() {
   const { t } = useLang();
   const f = t.footer;
   const year = new Date().getFullYear();
+  // The F&B programme's certificate is issued by InnAcademy (not Paris Education)
+  const isFnb = usePathname()?.startsWith("/fnb-program") ?? false;
+  const certLogos = [
+    isFnb
+      ? { src: "/logo.png", alt: "InnAcademy" }
+      : { src: "/accrediations/Paris-Education.png", alt: "Paris Education" },
+    { src: "/accrediations/logo_ist.svg", alt: "IST College" },
+  ];
 
   return (
     <footer className="bg-inn-dark text-white">
@@ -96,10 +105,7 @@ export default function Footer() {
               Βεβαιώσεις
             </h4>
             <div className="flex flex-col gap-4">
-              {[
-                { src: "/accrediations/Paris-Education.png", alt: "Paris Education" },
-                { src: "/accrediations/logo_ist.svg", alt: "IST College" },
-              ].map((logo) => (
+              {certLogos.map((logo) => (
                 <div key={logo.alt} className="bg-white rounded-xl p-2 flex items-center justify-center w-28 h-14">
                   <img src={logo.src} alt={logo.alt} className="max-h-10 max-w-full object-contain" />
                 </div>
