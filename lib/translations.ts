@@ -584,7 +584,7 @@ export const translations = {
       regPrice: "1.250€",
       regInst1: "250€ με την εγγραφή (20%)",
       regInst2: "500€ με την έναρξη (40%)",
-      regInst3: "500€ μέχρι 2 μήνες μετά την έναρξη (40%)",
+      regInst3: "500€ μέχρι 1 μήνα πριν τη λήξη (40%)",
       regCta: "Κανονική Εγγραφή",
       includes: "Περιλαμβάνει:",
       includesList: [
@@ -1210,7 +1210,7 @@ export const translations = {
       regPrice: "1,250€",
       regInst1: "€250 upon registration (20%)",
       regInst2: "€500 on start date (40%)",
-      regInst3: "€500 up to 2 months after start (40%)",
+      regInst3: "€500 up to 1 month before the end (40%)",
       regCta: "Regular Registration",
       includes: "Includes:",
       includesList: [
@@ -1839,7 +1839,7 @@ export const translations = {
       regPrice: "1 250€",
       regInst1: "250€ à l'inscription (20%)",
       regInst2: "500€ au début du programme (40%)",
-      regInst3: "500€ jusqu'à 2 mois après le début (40%)",
+      regInst3: "500€ jusqu'à 1 mois avant la fin (40%)",
       regCta: "Inscription Normale",
       includes: "Comprend :",
       includesList: [
