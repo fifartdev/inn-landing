@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useLang } from "@/contexts/LanguageContext";
+import { getAttribution } from "@/lib/attribution";
 import { Send, Calendar, Users, Shield } from "lucide-react";
 
 export type HeaderOverrides = {
@@ -31,10 +32,8 @@ export default function ContactForm({
   const [trackingParams, setTrackingParams] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const entries: Record<string, string> = {};
-    params.forEach((value, key) => { entries[key] = value; });
-    if (Object.keys(entries).length > 0) setTrackingParams(entries);
+    // Always has utm_source/utm_medium — "direct"/"none" when not from an ad, search or social
+    setTrackingParams(getAttribution());
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
