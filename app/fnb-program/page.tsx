@@ -50,7 +50,7 @@ export default function FnbProgramPage() {
     { icon: <Monitor className="w-6 h-6" />, color: "bg-inn-teal text-white", title: f.onlineHours, desc: "" },
     { icon: <Building2 className="w-6 h-6" />, color: "bg-inn-orange text-white", title: <>{f.inPersonHours.split("(4")[0]}<span className="whitespace-nowrap">(4{f.inPersonHours.split("(4")[1]}</span></>, desc: <>Brown Athens — Bar & Restaurant Management<br />Delifrance</> },
     { icon: <Briefcase className="w-6 h-6" />, color: "bg-emerald-600 text-white", title: f.networkingTitle, desc: f.networkingDesc },
-    { icon: <Award className="w-6 h-6" />, color: "bg-purple-600 text-white", title: t.program.highlights[4].title, desc: f.certHighlightDesc },
+    { icon: <Award className="w-6 h-6" />, color: "bg-purple-600 text-white", title: f.certHighlightTitle, desc: f.certHighlightDesc },
   ];
 
   return (
