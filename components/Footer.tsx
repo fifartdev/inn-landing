@@ -102,7 +102,7 @@ export default function Footer() {
           {/* Accreditations */}
           <div>
             <h4 className="font-bold text-sm text-white/60 mb-5">
-              Βεβαιώσεις
+              {isFnb ? "Πιστοποιητικό & Βεβαίωση" : "Πιστοποιητικά"}
             </h4>
             <div className="flex flex-col gap-4">
               {certLogos.map((logo) => (

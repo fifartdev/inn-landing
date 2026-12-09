@@ -40,9 +40,9 @@ export const translations = {
     },
     certBar: {
       title: "Πιστοποιημένο από:",
-      paris: "Βεβαίωση παρακολούθησης προγράμματος",
+      paris: "Πιστοποιητικό παρακολούθησης προγράμματος από",
       parisSub: "Paris Education School of Hospitality",
-      acta: "Βεβαίωση παρακολούθησης προγράμματος",
+      acta: "Πιστοποιητικό παρακολούθησης προγράμματος από",
       actaSub: "IST College",
       graduation: "Graduation Ceremony",
       graduationSub: "Τελετή Αποφοίτησης στο Παρίσι",
@@ -102,7 +102,7 @@ export const translations = {
         },
         {
           icon: "Award",
-          title: "Βεβαίωση",
+          title: "Πιστοποιητικό παρακολούθησης προγράμματος",
           desc: "από τον γαλλικό εκπαιδευτικό όμιλο Paris Education School of Hospitality & το IST College",
         },
         {
@@ -270,8 +270,8 @@ export const translations = {
         "Όλα τα online μαθήματα (200 ώρες)",
         "Δια ζώσης masterclasses",
         "Εκπαιδευτικό υλικό",
-        "Βεβαίωση παρακολούθησης προγράμματος από τον γαλλικό εκπαιδευτικό όμιλο Paris Education School of Hospitality - Higher Education Group",
-        "Βεβαίωση παρακολούθησης προγράμματος από το IST College",
+        "Πιστοποιητικό παρακολούθησης προγράμματος από τον γαλλικό εκπαιδευτικό όμιλο Paris Education School of Hospitality - Higher Education Group",
+        "Πιστοποιητικό παρακολούθησης προγράμματος από το IST College",
         "Paris Education School of Hospitality Graduation Ceremony - Τελετή Αποφοίτησης στο Παρίσι",
         "Συμμετοχή σε Career Day",
         "Πρόσβαση σε αγγελίες μέσω Innjobs",
@@ -309,8 +309,8 @@ export const translations = {
           a: "Early Bird (εγγραφή έως 1 μήνα πριν): 1.550€ σε τρεις δόσεις (20% + 40% + 40%). Κανονική εγγραφή: 1.990€ σε τρεις δόσεις (20% + 40% + 40%). Οι τιμές περιλαμβάνουν Φ.Π.Α. Η εκδρομή στη Γαλλία έχει επιπλέον κόστος.",
         },
         {
-          q: "Τι βεβαιώσεις λαμβάνω;",
-          a: "Βεβαίωση Εξειδίκευσης Inn Academy, Βεβαίωση παρακολούθησης προγράμματος από το IST College, Βεβαίωση Paris Education (Certificat) και πρόσκληση στην Paris Education Graduation Ceremony.",
+          q: "Τι πιστοποιητικά λαμβάνω;",
+          a: "Βεβαίωση Εξειδίκευσης Inn Academy, Πιστοποιητικό παρακολούθησης προγράμματος από το IST College, Πιστοποιητικό παρακολούθησης προγράμματος από το Paris Education (Certificat) και πρόσκληση στην Paris Education Graduation Ceremony.",
         },
         {
           q: "Υπάρχει σύνδεση με την αγορά εργασίας;",
